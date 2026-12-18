@@ -6,5 +6,6 @@ export {
   getSharedRouteRegistry,
   registerExpressRoute,
 } from './registerAnnotatedFeatures.js'
+export * as config from './config.js'
 export * from './types.js'
 export * from './expressLibs.js'

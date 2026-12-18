@@ -1,6 +1,6 @@
 import { Request, Response, Router } from 'express'
 import {
-  Config,
+  ConfigWith,
   CrossLayerLoggingOverrides,
   FeaturesContext,
   Logger,
@@ -44,7 +44,7 @@ export type ExpressFeaturesLayer = Readonly<{
 }>
 
 export type ExpressAutoRegistrationContext = FeaturesContext<
-  Config & RestApiFeaturesConfigLayer
+  ConfigWith<[ExpressDomainConfig, RestApiFeaturesConfigLayer]>
 >
 
 export type ExpressFunctions = Readonly<{
@@ -122,10 +122,19 @@ export type ExpressOptions = Readonly<{
   encodedBodySizeLimitInMb?: number
 }>
 
-export type ExpressConfig = Config &
-  Readonly<{
-    [RestApiNamespace.express]: ExpressOptions
-  }>
+/**
+ * Express domain config slice. Compose with ConfigWith<[ExpressDomainConfig]>.
+ */
+export type ExpressDomainConfig = Readonly<{
+  [RestApiNamespace.express]: ExpressOptions
+}>
+
+/**
+ * Full rest-api config: express slice plus optional features slice.
+ */
+export type ExpressConfig = ConfigWith<
+  [ExpressDomainConfig, RestApiFeaturesConfigLayer]
+>
 
 export type ExpressCrossLayerProps = RequestCrossLayerProps
 
