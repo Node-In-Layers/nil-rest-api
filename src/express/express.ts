@@ -498,8 +498,7 @@ export const create = (
         return []
       }
       const cruds = get(domainFeatures, 'cruds') as
-        | Record<string, ModelCrudsFunctions<any>>
-        | undefined
+        Record<string, ModelCrudsFunctions<any>> | undefined
       if (!cruds) {
         return []
       }
