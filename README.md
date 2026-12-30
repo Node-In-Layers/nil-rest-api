@@ -1,5 +1,8 @@
 # REST API - A Node In Layers Package
 
+![Unit Tests](https://github.com/Node-In-Layers/nil-rest-api/actions/workflows/ut.yml/badge.svg?branch=main)
+[![Coverage Status](https://coveralls.io/repos/github/Node-In-Layers/nil-rest-api/badge.svg?branch=main)](https://coveralls.io/github/Node-In-Layers/nil-rest-api?branch=main)
+
 This package contains useful out-of-the-box tools for building REST APIS rapidly.
 
 It includes boilerplate code for starting a modern production JSON REST API Express server, as well as code for making model based apis, with minimal boilerplate.

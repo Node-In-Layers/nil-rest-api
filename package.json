@@ -12,6 +12,7 @@
     "eslint": "eslint .",
     "feature-tests": "./node_modules/.bin/cucumber-js -p default",
     "prettier": "prettier --write .",
+    "prettier:check": "prettier -c .",
     "test": "export TS_NODE_TRANSPILE_ONLY=true && export TS_NODE_PROJECT='./tsconfig.test.json' && export TS_NODE_EXPERIMENTAL_RESOLVER=true && node --loader ts-node/esm ./node_modules/mocha/bin/mocha 'test/**/*.test.ts'",
     "test:coverage": "c8 --all --reporter cobertura --reporter text --reporter lcov --reporter html npm run test"
   },
